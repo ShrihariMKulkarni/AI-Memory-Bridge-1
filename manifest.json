@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "AI Memory Bridge — Dev Context Sync",
+  "version": "0.1.0",
+  "description": "Pin key facts from ChatGPT, Claude, and Gemini chats and inject them into any of the three. Local-first, project-tagged, built for developers juggling multiple AI tools.",
+  "permissions": ["storage", "activeTab", "scripting", "contextMenus", "downloads"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "AI Memory Bridge"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+      "js": ["shared/storage.js", "shared/dom-utils.js", "content-scripts/chatgpt.js", "shared/widget.js"],
+      "css": ["shared/widget.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": ["shared/storage.js", "shared/dom-utils.js", "content-scripts/claude.js", "shared/widget.js"],
+      "css": ["shared/widget.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["shared/storage.js", "shared/dom-utils.js", "content-scripts/gemini.js", "shared/widget.js"],
+      "css": ["shared/widget.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+#amb-root {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999999;
+  font-family: -apple-system, "Segoe UI", sans-serif;
+}
+
+#amb-toggle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #2d2d3a;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+#amb-panel {
+  display: none;
+  position: absolute;
+  bottom: 60px;
+  right: 0;
+  width: 320px;
+  max-height: 420px;
+  background: #1e1e28;
+  color: #eee;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  overflow-y: auto;
+}
+
+#amb-panel.amb-open { display: block; }
+
+#amb-panel h4 { margin: 0 0 8px; font-size: 13px; color: #aaa; text-transform: uppercase; letter-spacing: 0.05em; }
+
+#amb-panel button.amb-action {
+  width: 100%;
+  text-align: left;
+  background: #2d2d3a;
+  color: #fff;
+  border: 1px solid #3a3a4a;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+#amb-panel button.amb-action:hover { background: #3a3a4a; }
+
+#amb-panel input, #amb-panel textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #12121a;
+  color: #eee;
+  border: 1px solid #3a3a4a;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.amb-memory-item {
+  border: 1px solid #3a3a4a;
+  border-radius: 6px;
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+.amb-memory-item .amb-tag { color: #7dd3fc; font-size: 10px; }
+.amb-memory-item .amb-insert { float: right; cursor: pointer; color: #86efac; font-size: 11px; }

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>AI Memory Bridge</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>🧠 AI Memory Bridge</h1>
+    <span id="count"></span>
+  </header>
+
+  <div class="controls">
+    <input id="search" placeholder="Search memories..." />
+    <select id="tagFilter"><option value="">All projects</option></select>
+  </div>
+
+  <div id="list"></div>
+
+  <footer>
+    <button id="exportBtn">Export JSON</button>
+    <label class="import-label">
+      Import JSON
+      <input id="importInput" type="file" accept="application/json" hidden />
+    </label>
+  </footer>
+
+  <script src="../shared/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
